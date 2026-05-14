@@ -15,7 +15,7 @@ public class SLAYER_LongJumpConfig : BasePluginConfig
 public class SLAYER_LongJump : BasePlugin, IPluginConfig<SLAYER_LongJumpConfig>
 {
     public override string ModuleName => "SLAYER_LongJump";
-    public override string ModuleVersion => "1.0";
+    public override string ModuleVersion => "1.0.1";
     public override string ModuleAuthor => "SLAYER";
     public override string ModuleDescription => "Makes you jump higher";
     public required SLAYER_LongJumpConfig Config {get; set;}
