@@ -25,11 +25,12 @@ public class SLAYER_LongJump : BasePlugin, IPluginConfig<SLAYER_LongJumpConfig>
     }
     public override void Load(bool hotReload)
     {
+        Server.ExecuteCommand($"sv_legacy_jump 1");
         RegisterEventHandler<EventPlayerJump>((@event, info) =>
         {
             var player = @event.Userid;
+            
             if(player == null || !player.IsValid || !AdminManager.PlayerHasPermissions(player, Config.AdminFlagForLongJump)) return HookResult.Continue;
-
             Server.NextFrame(() =>
             {
                 if (Config.OnlyApplyForceInZAxis) player.PlayerPawn.Value!.BaseVelocity.Add(new Vector(z: 100 * Config.JumpBoost));
